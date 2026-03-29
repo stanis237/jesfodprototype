@@ -46,6 +46,12 @@ font-weight:bold;
 color:#2c3e50;
 }
 
+@media(max-width:768px) {
+  .logo {
+    font-size:18px;
+  }
+}
+
 .nav-links{
 display:flex;
 gap:20px;
@@ -76,6 +82,35 @@ padding:8px 15px;
 background:#0077ff;
 color:white !important;
 border-radius:20px;
+}
+
+/* HAMBURGER MENU */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #333;
+  margin: 3px 0;
+  transition: 0.3s;
+  border-radius: 2px;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(45deg) translate(-5px, -6px);
 }
 
 /* HERO */
@@ -126,6 +161,26 @@ transform:scale(1.05);
 section{
 padding:80px 10%;
 }
+
+@media(max-width:768px) {
+  section {
+    padding:60px 5%;
+  }
+  
+  .section-title {
+    font-size:24px;
+  }
+  
+  .hero {
+    padding:20px 10px;
+    height:80vh;
+  }
+  
+  .hero h1 {
+    font-size:24px;
+  }
+}
+
 
 .section-title{
 text-align:center;
@@ -249,10 +304,47 @@ grid-template-columns:1fr;
 font-size:28px;
 }
 
+.navbar {
+  padding: 15px 5%;
+}
+
 .nav-links{
 flex-wrap:wrap;
 }
 
+}
+
+@media(max-width:768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    flex-direction: column;
+    background: white;
+    right: 0;
+    top: 70px;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: max-height 0.3s ease;
+  }
+
+  .nav-links.active {
+    max-height: 400px;
+    padding: 20px 5%;
+  }
+
+  .nav-links a {
+    margin: 10px 0;
+    font-size: 16px;
+  }
+
+  .navbar {
+    padding: 12px 5%;
+  }
 }
 
 </style>
@@ -265,7 +357,13 @@ flex-wrap:wrap;
 
 <div class="navbar">
 
-<div class="logo">ASSOCIATION</div>
+<div class="logo">JESFOD</div>
+
+<div class="hamburger">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
 
 <div class="nav-links">
 
@@ -418,6 +516,24 @@ card.style.transform = "translateY(0)"
 })
 
 })
+
+/* MOBILE MENU TOGGLE */
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  navLinks.classList.toggle('active');
+});
+
+// Close menu when clicking a link
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    navLinks.classList.remove('active');
+  });
+});
+
 
 </script>
 
